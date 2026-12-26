@@ -1,0 +1,16 @@
+{
+  "package": "@grove/config-merge",
+  "version": "1.0.1",
+  "implementation": "Independent Grove merge adapter; not the deepmerge runtime",
+  "requestAlias": "deepmerge",
+  "tarballSha256": "2b51371245965e73f0f74babcda3b51b8da138e745fac7c198d44ffb3849c70c",
+  "files": {
+    "index.cjs": "90240e36994b006151e1655fb2c0560e863f7f186167f94b17889495c7f8aed5",
+    "index.d.ts": "146ba4b99c5feb82663e17a671bf9f53bb39c704cd76345d6c5a801c26372f44",
+    "LICENSE": "05901bafd34f14e93e8351a6f328e720b272cf47b1036fb6282e2d8fc3db88bc",
+    "package.json": "ac215e4a94a488dab50538bba224ded54cd92bc4200078f8a1cb7fc822f81e86",
+    "README.md": "22613899a9437b02c1367d3babb188ea0ffe9aec0b254166e3cad45fa7f1be72"
+  },
+  "upstreamComparisonFixture": "security/fixtures/deepmerge-4.3.1.cjs",
+  "fixtureSha256": "2e5160f84a1141bd927264afe4d15766f1e6cf07daef182b37ff53fea121de7d"
+}

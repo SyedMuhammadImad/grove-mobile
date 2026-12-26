@@ -1,0 +1,204 @@
+export const LANGUAGES = [{id:'en',name:'English'},{id:'es',name:'Español'},{id:'ur',name:'اردو'}] as const;
+export type Language = typeof LANGUAGES[number]['id'];
+export const validLanguage=(v:unknown):v is Language=>v==='en'||v==='es'||v==='ur';
+// Hand-authored interface translations. User records, emails and technical errors are never rewritten.
+const rows = `Focus|Concentración|توجہ
+Forest|Bosque|جنگل
+Insights|Estadísticas|اعداد و شمار
+Together|En compañía|ساتھ
+Settings|Ajustes|ترتیبات
+Close|Cerrar|بند کریں
+Cancel|Cancelar|منسوخ کریں
+Back|Volver|واپس
+Next|Siguiente|اگلا
+Previous|Anterior|پچھلا
+Save|Guardar|محفوظ کریں
+Done|Listo|مکمل
+Retry|Reintentar|دوبارہ کوشش کریں
+Yes|Sí|ہاں
+No|No|نہیں
+Focus time|Tiempo de concentración|توجہ کا وقت
+Plant a tree|Plantar un árbol|درخت لگائیں
+Give up|Abandonar|چھوڑ دیں
+Keep growing|Sigue creciendo|بڑھتے رہیں
+Finish|Terminar|مکمل کریں
+Pause|Pausa|وقفہ
+Resume|Continuar|جاری رکھیں
+Countdown|Cuenta atrás|الٹی گنتی
+Stopwatch|Cronómetro|سٹاپ واچ
+Pomodoro|Pomodoro|پومودورو
+Study|Estudiar|مطالعہ
+Work|Trabajo|کام
+Read|Leer|پڑھنا
+Create|Crear|تخلیق
+Unwind|Descansar|آرام
+Quiet|Silencio|خاموشی
+Your forest|Tu bosque|آپ کا جنگل
+Tree nursery|Vivero|درختوں کی نرسری
+Challenges|Retos|چیلنجز
+Season|Temporada|موسم
+Events|Eventos|تقریبات
+All|Todos|سب
+Today|Hoy|آج
+Grown|Crecidos|بڑھے ہوئے
+Withered|Marchitos|مرجھائے ہوئے
+Garden|Jardín|باغ
+Timeline|Cronología|ترتیب وار
+All time|Todo el tiempo|تمام وقت
+All intentions|Todas las intenciones|تمام مقاصد
+All designs|Todos los diseños|تمام ڈیزائن
+Day|Día|دن
+Week|Semana|ہفتہ
+Month|Mes|مہینہ
+Year|Año|سال
+Milestones|Logros|سنگ میل
+What matters to you|Lo que te importa|آپ کے لیے اہم
+Focus by tree design|Concentración por árbol|درخت کے مطابق توجہ
+completed focus|concentración completada|مکمل توجہ
+day streak|días consecutivos|مسلسل دن
+Your daily intention|Tu objetivo diario|آپ کا روزانہ ہدف
+A daily nudge|Un recordatorio diario|روزانہ یاد دہانی
+Soundscapes|Paisajes sonoros|صوتی مناظر
+Mix your own quiet place|Mezcla tu espacio tranquilo|اپنی پرسکون جگہ بنائیں
+Preview selected sound|Escuchar la selección|منتخب آواز سنیں
+Stop preview|Detener la muestra|پیش منظر بند کریں
+Every feature is yours|Todas las funciones son tuyas|ہر سہولت آپ کی ہے
+Pause on your terms|Pausa a tu manera|اپنی مرضی سے وقفہ
+Allow pauses during gentle focus|Permitir pausas en sesiones suaves|نرم توجہ میں وقفے کی اجازت
+Make a little extra time|Un poco más de tiempo|تھوڑا مزید وقت
+Continue countdowns past the target|Continuar después del objetivo|ہدف کے بعد بھی جاری رکھیں
+Pomodoro rhythm|Ritmo Pomodoro|پومودورو کی ترتیب
+Short break|Descanso corto|مختصر وقفہ
+Long break|Descanso largo|طویل وقفہ
+Auto-start the next gentle focus block|Iniciar automáticamente el siguiente bloque suave|اگلی نرم توجہ خود شروع کریں
+Save daily reminder|Guardar recordatorio|روزانہ یاد دہانی محفوظ کریں
+Turn off daily reminder|Desactivar recordatorio|روزانہ یاد دہانی بند کریں
+Add custom tag|Añadir etiqueta|اپنی ٹیگ شامل کریں
+Manage planting rituals|Gestionar rutinas|محفوظ معمولات
+Time Guard|Horario de bloqueo|حفاظتی اوقات
+Add weekly window|Añadir horario semanal|ہفتہ وار وقت شامل کریں
+Save protection settings|Guardar protección|حفاظتی ترتیبات محفوظ کریں
+Remove window|Eliminar horario|وقت حذف کریں
+Enabled|Activado|فعال
+Your progress, safely kept|Tu progreso a salvo|آپ کی محفوظ پیش رفت
+Export a backup|Exportar copia|بیک اپ برآمد کریں
+Import a backup|Importar copia|بیک اپ درآمد کریں
+Merge backup|Combinar copia|بیک اپ ملائیں
+Export filtered sessions as CSV|Exportar sesiones filtradas como CSV|منتخب نشستیں CSV میں برآمد کریں
+Reward collected|Recompensa recibida|انعام حاصل ہو گیا
+Collect reward|Recibir recompensa|انعام حاصل کریں
+Collect seasonal reward|Recibir recompensa de temporada|موسمی انعام حاصل کریں
+Collect event reward|Recibir recompensa del evento|تقریب کا انعام حاصل کریں
+All event rewards are free|Todas las recompensas son gratuitas|تقریب کے تمام انعام مفت ہیں
+Coming to your garden|Próximamente en tu jardín|آپ کے باغ میں جلد
+A forest of your own.|Un bosque propio.|آپ کا اپنا جنگل۔
+Every forest starts small.|Todo bosque empieza pequeño.|ہر جنگل کی ابتدا چھوٹی ہوتی ہے۔
+Your time, in perspective.|Tu tiempo, en perspectiva.|آپ کے وقت کی تصویر۔
+A little breathing room.|Un momento para respirar.|سانس لینے کی تھوڑی جگہ۔
+Breathe in|Inspira|سانس اندر لیں
+Breathe out|Espira|سانس باہر نکالیں
+Rest gently|Descansa suavemente|آہستہ آرام کریں
+Well rested.|Has descansado.|آرام مکمل ہوا۔
+A moment for you|Un momento para ti|آپ کے لیے ایک لمحہ
+Start breathing guide|Comenzar respiración|سانس کی رہنمائی شروع کریں
+Pause breathing guide|Pausar respiración|سانس کی رہنمائی روکیں
+Begin another break|Empezar otro descanso|ایک اور وقفہ شروع کریں
+Turn sound off|Apagar sonido|آواز بند کریں
+Add gentle sound|Añadir sonido suave|نرم آواز شامل کریں
+Gentle return|Regreso suave|نرم واپسی
+Steady rhythm|Ritmo constante|مستقل رفتار
+A quiet square|Un cuadrado tranquilo|پرسکون مربع
+Slow evening|Atardecer lento|پرسکون شام
+Let the out-breath soften. No breath holding.|Suelta el aire suavemente, sin retenerlo.|سانس آہستہ باہر نکالیں۔ روکنے کی ضرورت نہیں۔
+An even, unhurried rhythm. Breathe at your own pace.|Un ritmo uniforme y tranquilo. Respira a tu ritmo.|ہموار اور پرسکون رفتار۔ اپنی سہولت سے سانس لیں۔
+Optional gentle pauses. Skip holds if they feel uncomfortable.|Pausas opcionales. Omítelas si resultan incómodas.|ہلکے وقفے اختیاری ہیں۔ تکلیف ہو تو سانس نہ روکیں۔
+A longer out-breath, without forcing it.|Suelta el aire más despacio, sin forzar.|بغیر زور لگائے سانس دیر تک باہر نکالیں۔
+Soft rainfall|Lluvia suave|ہلکی بارش
+Little stream|Arroyo|چھوٹی ندی
+Night garden|Jardín nocturno|رات کا باغ
+Warm brown noise|Ruido marrón cálido|نرم بھوری آواز
+Ocean hush|Mar tranquilo|پرسکون سمندر
+Open-sky wind|Viento al aire libre|کھلی فضا کی ہوا
+Hearth glow|Calor del hogar|آتش دان کی گرمی
+Soft harmonics|Armonías suaves|نرم ہم آہنگی
+Rain in the clearing|Lluvia en el claro|کھلے میدان میں بارش
+A quiet shoreline|Una orilla tranquila|پرسکون ساحل
+Warm reading room|Sala de lectura acogedora|گرم مطالعہ گاہ
+Night under the trees|Noche bajo los árboles|درختوں کے نیچے رات
+Still water|Agua serena|ساکن پانی
+Open sky|Cielo abierto|کھلا آسمان
+Soft shelter|Refugio tranquilo|نرم پناہ
+A place to return|Un lugar al que volver|واپسی کی جگہ
+Language|Idioma|زبان
+Interface language|Idioma de la interfaz|ایپ کی زبان
+Save language|Guardar idioma|زبان محفوظ کریں
+Saving language…|Guardando idioma…|زبان محفوظ ہو رہی ہے…
+Core screens are translated. Some descriptions, tree names and technical messages remain in English. Your notes and saved records stay unchanged.|Las pantallas principales están traducidas. Algunas descripciones, nombres de árboles y mensajes técnicos siguen en inglés. Tus notas y registros no cambian.|بنیادی سکرینوں کا ترجمہ موجود ہے۔ کچھ وضاحتیں، درختوں کے نام اور تکنیکی پیغامات انگریزی میں ہیں۔ آپ کے نوٹس اور محفوظ ریکارڈ تبدیل نہیں ہوتے۔
+Keep focusing|Sigue concentrado|توجہ جاری رکھیں
+Keep this tree|Conservar este árbol|یہ درخت رکھیں
+Show more trees|Mostrar más árboles|مزید درخت دکھائیں
+Show more design insights|Ver más diseños|مزید ڈیزائن کے اعداد دکھائیں
+My forest|Mi bosque|میرا جنگل
+Save reflection|Guardar reflexión|خیالات محفوظ کریں
+Sign in|Iniciar sesión|سائن ان کریں
+Sign out|Cerrar sesión|سائن آؤٹ کریں
+Send code|Enviar código|کوڈ بھیجیں
+Verify code|Verificar código|کوڈ کی تصدیق کریں
+Create room|Crear sala|کمرہ بنائیں
+Join room|Unirse a una sala|کمرے میں شامل ہوں
+Leave room|Salir de la sala|کمرہ چھوڑیں
+Start together|Empezar juntos|ساتھ شروع کریں
+Sync now|Sincronizar ahora|اب ہم وقت کریں
+Friends|Amigos|دوست
+Rankings|Clasificación|درجہ بندی
+Accept|Aceptar|قبول کریں
+Decline|Rechazar|رد کریں
+Remove|Eliminar|حذف کریں
+Clear|Borrar|صاف کریں
+Search trees|Buscar árboles|درخت تلاش کریں
+Owned|Disponibles|آپ کے درخت
+Not owned|Sin conseguir|ابھی حاصل نہیں ہوئے
+Free|Gratis|مفت
+Unlocked|Desbloqueado|کھلا ہوا
+Locked|Bloqueado|بند
+{0} min|{0} min|{0} منٹ
+{0} days|{0} días|{0} دن
+{0} coins|{0} monedas|{0} سکے
+{0} nursery coins|{0} monedas del vivero|نرسری کے {0} سکے
+MINUTES OF INTENTION|MINUTOS CON PROPÓSITO|مقصد کے منٹ
+TIME WELL SPENT|TIEMPO BIEN EMPLEADO|اچھا گزارا ہوا وقت
+EXTRA TIME · FINISH WHEN READY|TIEMPO EXTRA · TERMINA CUANDO QUIERAS|اضافی وقت · جب چاہیں مکمل کریں
+PAUSED · AUTO-RESUMES IN 5 MIN|EN PAUSA · CONTINÚA EN 5 MIN|وقفہ · ۵ منٹ بعد خود جاری ہوگا
+Focus routines|Rutinas de concentración|توجہ کے معمولات
+Choose a starting rhythm, then adjust it to fit your day. Changes stay on this device.|Elige un ritmo inicial y adáptalo a tu día. Los cambios permanecen en este dispositivo.|ابتدائی رفتار منتخب کریں، پھر اسے اپنے دن کے مطابق ڈھالیں۔ تبدیلیاں اسی آلے پر رہتی ہیں۔
+Suggested from your sessions|Sugerido según tus sesiones|آپ کی نشستوں کی بنیاد پر تجویز
+Use suggested plan for next session|Usar el plan sugerido en la próxima sesión|اگلی نشست کے لیے تجویز کردہ منصوبہ استعمال کریں
+Starting your session. Routine changes are paused.|Iniciando tu sesión. Los cambios de rutina están en pausa.|آپ کی نشست شروع ہو رہی ہے۔ معمول کی تبدیلیاں عارضی طور پر روکی گئی ہیں۔
+Retry loading routines|Reintentar cargar rutinas|معمولات دوبارہ لوڈ کریں
+Loading routines…|Cargando rutinas…|معمولات لوڈ ہو رہے ہیں…
+Cancel edit|Cancelar edición|ترمیم منسوخ کریں
+Original, offline sound. No microphone or streaming required.|Sonidos originales sin conexión. No se necesita micrófono ni transmisión.|اصل آف لائن آوازیں۔ مائیکروفون یا اسٹریمنگ کی ضرورت نہیں۔
+Saved mix name|Nombre de la mezcla guardada|محفوظ مکس کا نام
+Name your mix|Pon nombre a tu mezcla|اپنے مکس کا نام دیں
+Save current mix|Guardar mezcla actual|موجودہ مکس محفوظ کریں
+Your saved mixes are full. Remove one to save another.|Has llegado al límite de mezclas guardadas. Elimina una para guardar otra.|محفوظ مکس کی حد پوری ہو گئی ہے۔ نیا محفوظ کرنے کے لیے ایک حذف کریں۔
+Retry loading saved mixes|Reintentar cargar mezclas guardadas|محفوظ مکس دوبارہ لوڈ کریں
+Screen-time perspective|Perspectiva del tiempo de pantalla|اسکرین ٹائم کا جائزہ
+Phone usage reports require Grove’s native app and your phone’s permission.|Los informes de uso requieren la aplicación nativa de Grove y el permiso de tu teléfono.|فون کے استعمال کی رپورٹ کے لیے Grove کی فون ایپ اور فون کی اجازت درکار ہے۔
+Your phone, in perspective|Tu teléfono, en perspectiva|آپ کے فون کا جائزہ
+Usage reports stay in the device’s private report view, outside Grove backups, sync and leaderboards.|Los informes de uso permanecen en la vista privada del dispositivo, fuera de las copias, la sincronización y las clasificaciones de Grove.|استعمال کی رپورٹیں آلے کے نجی منظر میں رہتی ہیں، Grove کے بیک اپ، ہم وقت سازی اور درجہ بندی سے باہر۔
+Seven days|Siete días|سات دن
+Open private Screen Time report|Abrir informe privado de Tiempo de Uso|نجی اسکرین ٹائم رپورٹ کھولیں
+Reading phone usage…|Leyendo el uso del teléfono…|فون کا استعمال پڑھا جا رہا ہے…
+Refresh usage|Actualizar uso|استعمال تازہ کریں
+Retry usage report|Reintentar informe de uso|استعمال کی رپورٹ دوبارہ کھولیں
+Choose usage access in Settings|Elegir acceso al uso en Ajustes|ترتیبات میں استعمال کی اجازت منتخب کریں`;
+export const TRANSLATIONS: Record<'es'|'ur',Record<string,string>>={es:Object.create(null),ur:Object.create(null)};
+for(const row of rows.split('\n')){const [en,es,ur]=row.split('|');if(!en||!es||!ur)throw new Error('Incomplete language row.');if(Object.hasOwn(TRANSLATIONS.es,en))throw new Error(`Duplicate language row: ${en}`);TRANSLATIONS.es[en]=es;TRANSLATIONS.ur[en]=ur;}
+export function translateText(text:string,locale:Language):string {
+  if(locale==='en')return text;
+  const trim=text.trim().replace(/\s+/g,' '), table=TRANSLATIONS[locale];
+  let value=Object.hasOwn(table,trim)?table[trim]:undefined;
+  if(!value)for(const [key,translated] of Object.entries(table)){if(!key.includes('{0}'))continue;const [before,after]=key.split('{0}');if(trim.startsWith(before)&&trim.endsWith(after)){const middle=trim.slice(before.length,after?trim.length-after.length:undefined);if(/^\d+(?:\.\d+)?$/.test(middle)){value=translated.replace('{0}',middle);break;}}}
+  return value?text.replace(text.trim(),value):text;
+}

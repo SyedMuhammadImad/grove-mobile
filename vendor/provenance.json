@@ -1,0 +1,16 @@
+{
+  "cli": {
+    "upstreamVersion": "57.0.32",
+    "registryIntegrity": "sha512-3p1qL/pvWblGNwDE1bt2wh/NUiGpSer61s5GKKFfpEpBkZTYnqve0pdK1UvEFzJGT6PW9vX2RofQQ2LP6MgvDQ==",
+    "upstreamTarballSha256": "9a73b4030fe119f8098e5a09ff50cdd146a73dea02663ac4c28b824b8f6cf841",
+    "forkTarball": "expo-cli-57.0.32-grove.1.tgz",
+    "forkTarballSha256": "e0b263b357ad71a70eeba4cf72bd942cc7ccda56ff1850b69f68179c0acd8b37"
+  },
+  "signing": {
+    "upstreamVersion": "0.0.6",
+    "registryIntegrity": "sha512-iNe0puxwBNEcuua9gmTGzq+SuMDa0iATai1FlFTMHJ/vUmKvN/V//drXoLJkVb5i5H3iE/n/qIJxyoBnXouD0w==",
+    "upstreamTarballSha256": "0460d57dd2f7d6839e95a42495f2339b6d950c8e171ae6e54778cb594f8fb582",
+    "forkTarball": "expo-code-signing-certificates-0.0.6-grove.1.tgz",
+    "forkTarballSha256": "4a0ea71d679d767ee5a29500d91e4651950732a59a377152002dfc7a65dba213"
+  }
+}

@@ -1,0 +1,44 @@
+--- upstream/build/src/utils/codesigning.js
++++ grove/build/src/utils/codesigning.js
+@@ -369,7 +369,7 @@
+     }
+     const keyPair = (0, _codesigningcertificates().generateKeyPair)();
+     const keyPairPEM = (0, _codesigningcertificates().convertKeyPairToPEM)(keyPair);
+-    const csr = (0, _codesigningcertificates().generateCSR)(keyPair, `Development Certificate for ${easProjectId}`);
++    const csr = await (0, _codesigningcertificates().generateCSR)(keyPair, `Development Certificate for ${easProjectId}`);
+     const csrPEM = (0, _codesigningcertificates().convertCSRToCSRPEM)(csr);
+     const [developmentSigningCertificate, expoGoIntermediateCertificate] = await Promise.all([
+         (0, _getProjectDevelopmentCertificate.getProjectDevelopmentCertificateAsync)(easProjectId, csrPEM),
+@@ -401,4 +401,3 @@
+     return (0, _codesigningcertificates().signBufferRSASHA256AndVerify)(privateKey, certificate, Buffer.from(stringifiedManifest, 'utf8'));
+ }
+ 
+-//# sourceMappingURL=codesigning.js.map--- upstream/build/src/run/ios/codeSigning/Security.js
++++ grove/build/src/run/ios/codeSigning/Security.js
+@@ -38,9 +38,9 @@
+     };
+     return data;
+ }
+-function _nodeforge() {
+-    const data = /*#__PURE__*/ _interop_require_default(require("node-forge"));
+-    _nodeforge = function() {
++function _grovecertificates() {
++    const data = /*#__PURE__*/ _interop_require_default(require("@expo/code-signing-certificates"));
++    _grovecertificates = function() {
+         return data;
+     };
+     return data;
+@@ -67,7 +67,7 @@
+ }
+ async function getCertificateForSigningIdAsync(id) {
+     const pem = await getSecurityPemAsync(id);
+-    return _nodeforge().default.pki.certificateFromPem(pem);
++    return _grovecertificates().default.convertCertificatePEMToCertificate(pem);
+ }
+ async function findIdentitiesAsync() {
+     var _stdout_trim, _stdout;
+@@ -113,4 +113,3 @@
+     return ((_codeSigningInfo_match = codeSigningInfo.match(/.*\(([a-zA-Z0-9]+)\)/)) == null ? void 0 : _codeSigningInfo_match[1]) ?? null;
+ }
+ 
+-//# sourceMappingURL=Security.js.map

@@ -1,0 +1,10 @@
+{
+  "name": "@grove/config-merge",
+  "version": "1.0.1",
+  "description": "Dependency-free data-property merge adapter for Grove's Expo configuration tooling",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "license": "MIT",
+  "files": ["index.cjs", "index.d.ts", "LICENSE", "README.md"],
+  "engines": {"node": ">=20"}
+}

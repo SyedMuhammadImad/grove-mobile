@@ -1,0 +1,15 @@
+{
+  "name": "@expo/code-signing-certificates",
+  "version": "0.0.6+grove.1",
+  "description": "Grove native crypto and Peculiar X.509 port of the Expo certificate API",
+  "main": "main.js",
+  "types": "main.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.10.0"
+  },
+  "dependencies": {
+    "@peculiar/x509": "2.2.0",
+    "reflect-metadata": "0.2.2"
+  }
+}

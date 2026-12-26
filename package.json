@@ -1,0 +1,79 @@
+{
+  "name": "grove-focus",
+  "description": "An offline focus timer. Grow a little more, every day.",
+  "private": true,
+  "version": "0.9.1",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/cli": "file:vendor/expo-cli-57.0.32-grove.1.tgz",
+    "@expo/code-signing-certificates": "file:vendor/expo-code-signing-certificates-0.0.6-grove.1.tgz",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "2.118.0",
+    "expo": "~57.0.31",
+    "expo-asset": "~57.0.20",
+    "expo-audio": "~57.0.5",
+    "expo-crypto": "~57.0.4",
+    "expo-dev-client": "~57.0.20",
+    "expo-document-picker": "~57.0.3",
+    "expo-file-system": "~57.0.7",
+    "expo-linear-gradient": "~57.0.2",
+    "expo-notifications": "~57.0.24",
+    "expo-secure-store": "~57.0.4",
+    "expo-sharing": "~57.0.24",
+    "expo-status-bar": "~57.0.1",
+    "expo-system-ui": "~57.0.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-svg": "15.15.4",
+    "react-native-url-polyfill": "4.0.0",
+    "react-native-web": "~0.21.0",
+    "deepmerge": "file:vendor/grove-config-merge-1.0.1.tgz"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.5",
+    "@types/node": "^24.19.2",
+    "@types/react": "~19.2.2",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run security:check && npm run typecheck && npm test",
+    "export": "npm run security:check && expo export --platform all --output-dir dist",
+    "postinstall": "node scripts/dependency-security.cjs --apply",
+    "eas-build-post-install": "node scripts/dependency-security.cjs --apply && npm run check",
+    "security:check": "node scripts/dependency-security.cjs --check && node --test security/*.test.cjs",
+    "prestart": "npm run security:check",
+    "preandroid": "npm run security:check",
+    "preios": "npm run security:check",
+    "preweb": "npm run security:check"
+  },
+  "overrides": {
+    "@expo/cli": {
+      "zod": "4.6.7",
+      ".": "$@expo/cli"
+    },
+    "@expo/code-signing-certificates": "$@expo/code-signing-certificates",
+    "deepmerge": "$deepmerge",
+    "cross-spawn": "7.1.1",
+    "ws@7": "7.5.14",
+    "ws@8": "8.23.0",
+    "semver@6": "6.3.2",
+    "semver@7": "7.8.6",
+    "terser": "5.51.3",
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "css-select": "7.0.0",
+    "css-what": "8.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/grove_widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="18dp" android:background="@drawable/grove_widget_background">
+  <TextView android:id="@+id/grove_widget_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="grove." android:textSize="20sp" android:textStyle="bold" android:textColor="#203D32"/>
+  <TextView android:id="@+id/grove_widget_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Make a little time." android:textSize="13sp" android:textColor="#426A45"/>
+  <Chronometer android:id="@+id/grove_widget_timer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="24sp" android:textColor="#203D32" android:visibility="gone"/>
+  <TextView android:id="@+id/grove_widget_frozen" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textSize="24sp" android:textColor="#203D32" android:visibility="gone"/>
+</LinearLayout>

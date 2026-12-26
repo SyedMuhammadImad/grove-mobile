@@ -1,0 +1,11 @@
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+
+group = 'expo.modules.grovefocus'
+version = '0.4.0'
+android {
+  namespace 'expo.modules.grovefocus'
+  defaultConfig { versionCode 2; versionName '0.4.0' }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2' }
