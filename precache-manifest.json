@@ -1,0 +1,46 @@
+{
+  "revision": "df0bc3d59731de1a402a",
+  "staticFiles": [
+    {
+      "url": "/grove-mobile/_expo/static/js/web/index-ee09cff76208b52ce949665005332111.js",
+      "sha256": "ee09cff76208b52ce949665005332111193aff022466394706e54126ae87dd8d",
+      "bytes": 7362313
+    },
+    {
+      "url": "/grove-mobile/favicon.ico.png",
+      "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba",
+      "bytes": 1129
+    },
+    {
+      "url": "/grove-mobile/grove-icon-192.png",
+      "sha256": "17385efe89f5e3d055fd5ea0956d9849f7e5c6070d0f05dc07f1065de5d65a48",
+      "bytes": 2939
+    },
+    {
+      "url": "/grove-mobile/grove-icon-512.png",
+      "sha256": "3df8d6b51c36063e3a7e6a3e1c21af722799bd7d3243c60c604070e168ff4229",
+      "bytes": 12663
+    },
+    {
+      "url": "/grove-mobile/grove-icon.png",
+      "sha256": "606ed13cabf4eebef1e122704ca7afbc1078fcae6e4e9f139708ba597ef70e19",
+      "bytes": 32075
+    },
+    {
+      "url": "/grove-mobile/",
+      "sha256": "18aee38a7385066d132f77806b5c126fb28bf78742e1cb851c8bd0afb1fef4e3",
+      "bytes": 1655
+    },
+    {
+      "url": "/grove-mobile/manifest.webmanifest",
+      "sha256": "3f5a9a4e29c0b9e0c6d9ca257a06d2b3dfcd6e7e6272763514cdee2033f87950",
+      "bytes": 638
+    },
+    {
+      "url": "/grove-mobile/metadata.json",
+      "sha256": "aa5f19cc84d41c0f8c70ececb2bc82e863227ea1e121632aca879eb616056991",
+      "bytes": 49
+    }
+  ],
+  "totalBytes": 7413461
+}
