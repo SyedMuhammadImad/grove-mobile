@@ -1,19 +1,25 @@
 # Grove
 
-Grove is a React Native focus timer for Android and iPhone. Choose an intention, start a session and grow a virtual forest. Use your history to plan the next session.
+[Use Grove in your browser](https://syedmuhammadimad.github.io/grove-mobile/) · [Android 0.9.4 download and release notes](https://github.com/SyedMuhammadImad/grove-mobile/releases/tag/v0.9.4-preview)
 
-## First session
+Grove is a focus timer. Finish a session to grow a tree. Your progress stays on your device by default.
 
-1. Choose a Student, Professional or Creator routine. Adjust its duration and timer mode, or use the countdown directly.
-2. Optionally select apps to shield during focus. Review the selection before granting native permissions. Android uses Accessibility for app protection. iPhone uses Screen Time.
-3. Start the timer. Add a reflection when you finish. Check Insights to see the weekly and monthly totals.
-4. In Settings, mix offline audio layers and save a preset. Open Mindful Space for a guided breathing break.
+## Start a session
+
+1. Open **Focus**. Tap **Start focus** for 25 minutes, or change the time first.
+2. To plan your week, tap **Set a weekly goal**. Enter an activity such as Programming, choose the hours and minutes, and save.
+3. Grove splits the time left through Sunday. A 9-hour goal on Monday starts at 1 hour 18 minutes. After 25 minutes of Programming, you have 53 minutes left for the day. Other activities do not count toward this goal.
+4. Check **Forest** for your trees and **Progress** for your totals. Find saved timers, notes, tree choices and breathing exercises under **More options**.
+
+## Android preview
+
+Download the APK under Assets. Keep Play Protect enabled. Version 0.9.4 uses the same release certificate as 0.9.3. The 0.9.1 preview used a different certificate, so export and verify your progress before migrating from it. The Android preview has no app or website blocking. Screen-time reporting is optional. The web and Android apps have separate local storage.
 
 ## How recommendations work
 
 A small statistical model runs on the device. It groups recent outcomes by intention, weekday and start hour, and smooths sparse completion rates toward your overall baseline. The duration estimate uses the median of successful sessions, rounded to five minutes. Journal text is excluded.
 
-Insights needs at least five eligible sessions and three completions. The Focus screen offers a one-tap plan only when a recurring time has stronger evidence and beats your baseline. Applying a plan prepares the next timer. You decide when to start. Saved presets are independent.
+Progress needs at least five eligible sessions and three completions. The Focus screen offers a one-tap plan only when a recurring time has stronger evidence and beats your baseline. Applying a plan prepares the next timer. You decide when to start. Saved presets are independent.
 
 ## Data and permissions
 
@@ -21,7 +27,7 @@ The default build works offline without an account. Keep a private backup before
 
 ## Run from source
 
-Use Node.js 24 and npm. From the extracted project root run:
+Use Node.js 24 and npm. Run these commands from the project root.
 
 ```sh
 npm ci --no-audit --no-fund

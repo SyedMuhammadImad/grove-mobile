@@ -192,7 +192,102 @@ Open private Screen Time report|Abrir informe privado de Tiempo de Uso|نجی ا
 Reading phone usage…|Leyendo el uso del teléfono…|فون کا استعمال پڑھا جا رہا ہے…
 Refresh usage|Actualizar uso|استعمال تازہ کریں
 Retry usage report|Reintentar informe de uso|استعمال کی رپورٹ دوبارہ کھولیں
-Choose usage access in Settings|Elegir acceso al uso en Ajustes|ترتیبات میں استعمال کی اجازت منتخب کریں`;
+Choose usage access in Settings|Elegir acceso al uso en Ajustes|ترتیبات میں استعمال کی اجازت منتخب کریں
+Progress|Progreso|پیش رفت
+Start focus|Empezar|شروع کریں
+Start stopwatch|Iniciar cronómetro|سٹاپ واچ شروع کریں
+Starting…|Iniciando…|شروع ہو رہا ہے…
+Focusing|En curso|توجہ جاری ہے
+Focusing together|En grupo|مل کر توجہ
+Paused|En pausa|رکا ہوا ہے
+Stop|Detener|روکیں
+Timer type|Tipo de temporizador|ٹائمر کی قسم
+Timer with breaks|Con descansos|وقفوں کے ساتھ
+Choose a tree|Elegir árbol|درخت چنیں
+Task and notes|Tarea y notas|کام اور نوٹس
+Saved timers|Temporizadores guardados|محفوظ ٹائمر
+Breathing exercises|Ejercicios de respiración|سانس کی مشقیں
+Remove 5 minutes|Quitar 5 minutos|۵ منٹ کم کریں
+Add 5 minutes|Añadir 5 minutos|۵ منٹ بڑھائیں
+Finish the timer to grow a tree.|Completa el tiempo para cultivar un árbol.|درخت اگانے کے لیے ٹائمر مکمل کریں۔
+Take a break after each timer.|Descansa después de cada sesión.|ہر ٹائمر کے بعد وقفہ لیں۔
+Focus for at least 1 minute to grow a tree.|Concéntrate al menos 1 minuto para cultivar un árbol.|درخت اگانے کے لیے کم از کم ایک منٹ توجہ دیں۔
+You can lock your phone. The timer will keep going.|Puedes bloquear el teléfono. El tiempo sigue corriendo.|فون لاک کرنے پر بھی ٹائمر چلتا رہے گا۔
+Resumes automatically after 5 minutes.|Se reanuda después de 5 minutos.|پانچ منٹ بعد خود شروع ہو جائے گا۔
+Extra time. Finish when ready.|Tiempo extra. Termina cuando quieras.|اضافی وقت۔ جب چاہیں ختم کریں۔
+Timer and breaks|Temporizador y descansos|ٹائمر اور وقفے
+Goals and reminders|Metas y avisos|اہداف اور یاد دہانیاں
+Focus sounds|Sonidos|آوازیں
+Tasks and colors|Tareas y colores|کام اور رنگ
+Backup and restore|Copia y restauración|بیک اپ اور بحالی
+Widget and about|Widget e información|ویجیٹ اور معلومات
+Back to settings|Volver a ajustes|ترتیبات پر واپس
+Daily goal|Meta diaria|روزانہ کا ہدف
+Daily reminder|Aviso diario|روزانہ یاد دہانی
+Pause the timer|Pausar el temporizador|ٹائمر روکیں
+Break times|Descansos|وقفے کا وقت
+Tree shop|Tienda de árboles|درختوں کی دکان
+My progress|Mi progreso|میری پیش رفت
+My timers|Mis temporizadores|میرے ٹائمر
+Save this timer|Guardar temporizador|ٹائمر محفوظ کریں
+See all trees|Ver todos los árboles|تمام درخت دیکھیں
+What are you working on?|¿En qué estás trabajando?|آپ کیا کام کر رہے ہیں؟
+Stop the timer?|¿Detener el temporizador?|ٹائمر روکیں؟
+Keep going|Continuar|جاری رکھیں
+Stop session|Terminar sesión|دور ختم کریں
+If you stop now, this tree won’t grow and this time won’t count.|Si paras ahora, el árbol no crecerá y el tiempo no contará.|ابھی روکنے پر درخت نہیں اگے گا اور وقت شمار نہیں ہوگا۔
+See my forest|Ver mi bosque|میرا جنگل دیکھیں
+You grew a tree!|¡Ha crecido un árbol!|آپ نے درخت اگایا!
+Session ended|Sesión finalizada|دور ختم ہوا
+Note|Nota|نوٹ
+See when you focused and for how long.|Consulta cuándo te concentraste y durante cuánto tiempo.|دیکھیں آپ نے کب اور کتنی دیر توجہ دی۔
+Focus with friends or save your progress online.|Concéntrate con amigos o guarda tu progreso en línea.|دوستوں کے ساتھ توجہ دیں یا اپنی پیش رفت آن لائن محفوظ کریں۔
+Choose how long to focus. The timer counts down to zero.|Elige el tiempo. El temporizador cuenta hasta cero.|وقت چنیں۔ ٹائمر صفر تک الٹی گنتی کرے گا۔
+Count up from zero. Stop after 1 minute or more to grow a tree.|Empieza desde cero. Completa al menos un minuto para cultivar un árbol.|صفر سے گنتی شروع کریں۔ درخت اگانے کے لیے ایک منٹ یا زیادہ وقت مکمل کریں۔
+Focus, then take a short break. Change break times in Settings.|Trabaja y descansa. Ajusta los descansos en Ajustes.|کام کریں، پھر وقفہ لیں۔ وقفے کا وقت ترتیبات میں بدلیں۔
+History|Historial|تاریخ
+Options|Opciones|اختیارات
+Hide options|Ocultar opciones|اختیارات چھپائیں
+Background|Fondo|پس منظر
+Filter by time or task|Filtrar por tiempo o tarea|وقت یا کام کے مطابق دیکھیں
+Hide filters|Ocultar filtros|فلٹر چھپائیں
+Calendar and more details|Calendario y detalles|کیلنڈر اور مزید تفصیل
+Hide details|Ocultar detalles|تفصیل چھپائیں
+Discard|Descartar|منسوخ کریں
+Discard this session?|¿Descartar esta sesión?|یہ دور منسوخ کریں؟
+Let me pause the timer|Permitir pausas|ٹائمر روکنے کی اجازت دیں
+Time by task|Tiempo por tarea|ہر کام کا وقت
+Finish a timer to see your progress.|Completa una sesión para ver tu progreso.|پیش رفت دیکھنے کے لیے ایک ٹائمر مکمل کریں۔
+The timer keeps going until you finish.|El tiempo sigue hasta que termines.|ٹائمر آپ کے ختم کرنے تک چلتا رہے گا۔
+Grow your first tree|Haz crecer tu primer árbol|اپنا پہلا درخت اگائیں
+Finish a focus session to add a tree here.|Completa una sesión para añadir un árbol aquí.|یہاں درخت لگانے کے لیے ایک دور مکمل کریں۔
+Your first session|Tu primera sesión|آپ کا پہلا دور
+Finish a timer to see your minutes, trees and daily progress here.|Completa una sesión para ver tus minutos, árboles y progreso diario.|اپنے منٹ، درخت اور روزانہ کی پیش رفت دیکھنے کے لیے ٹائمر مکمل کریں۔
+Back to timer|Volver al temporizador|ٹائمر پر واپس
+Choose a time|Elegir duración|وقت چنیں
+Set a weekly goal|Crear meta semanal|ہفتہ وار ہدف بنائیں
+Edit goal|Editar meta|ہدف بدلیں
+Weekly goal|Meta semanal|ہفتہ وار ہدف
+This week|Esta semana|اس ہفتے
+left today|pendientes hoy|آج باقی ہیں
+Weekly goal reached!|¡Meta semanal cumplida!|ہفتے کا ہدف مکمل!
+Done for today!|¡Listo por hoy!|آج کا ہدف مکمل!
+What do you want to do?|¿Qué quieres hacer?|آپ کیا کرنا چاہتے ہیں؟
+Activity|Actividad|سرگرمی
+For example, Programming|Por ejemplo, programar|مثلاً پروگرامنگ
+How much time each week?|¿Cuánto tiempo por semana?|ہر ہفتے کتنا وقت؟
+Hours|Horas|گھنٹے
+Minutes|Minutos|منٹ
+Save goal|Guardar meta|ہدف محفوظ کریں
+Remove goal|Eliminar meta|ہدف ہٹائیں
+Remove this goal? Your past sessions will stay saved.|¿Eliminar esta meta? Se conservarán las sesiones anteriores.|یہ ہدف ہٹائیں؟ پچھلے سیشن محفوظ رہیں گے۔
+The week starts on Monday. Grove splits the time left across the remaining days. You can do it in short sessions.|La semana empieza el lunes. Grove reparte el tiempo entre los días que quedan. Puedes hacer sesiones cortas.|ہفتہ پیر سے شروع ہوتا ہے۔ گروو باقی وقت کو باقی دنوں میں بانٹ دیتا ہے۔ آپ تھوڑا تھوڑا کام کر سکتے ہیں۔
+Use 1 minute to 168 hours. Minutes must be under 60.|Elige entre 1 minuto y 168 horas. Los minutos deben ser menos de 60.|ایک منٹ سے ۱۶۸ گھنٹے تک چنیں۔ منٹ ۶۰ سے کم ہوں۔
+Use goal task|Usar la actividad de la meta|ہدف کا کام چنیں
+This task won’t count toward your weekly goal.|Esta tarea no cuenta para tu meta semanal.|یہ کام ہفتہ وار ہدف میں شامل نہیں ہو گا۔
+Change timer|Cambiar temporizador|ٹائمر بدلیں
+More options|Más opciones|مزید اختیارات
+Keep goal|Mantener meta|ہدف برقرار رکھیں`;
 export const TRANSLATIONS: Record<'es'|'ur',Record<string,string>>={es:Object.create(null),ur:Object.create(null)};
 for(const row of rows.split('\n')){const [en,es,ur]=row.split('|');if(!en||!es||!ur)throw new Error('Incomplete language row.');if(Object.hasOwn(TRANSLATIONS.es,en))throw new Error(`Duplicate language row: ${en}`);TRANSLATIONS.es[en]=es;TRANSLATIONS.ur[en]=ur;}
 export function translateText(text:string,locale:Language):string {

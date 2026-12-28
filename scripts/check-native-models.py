@@ -20,6 +20,6 @@ with tempfile.TemporaryDirectory(prefix='grove-native-models-', dir=temporary_pa
     stdlib = compiler / 'kotlin-stdlib-2.1.20.jar'
     annotation = compiler / 'annotations-13.0.jar'
     command = [args.java, '-cp', str(compiler / '*'), 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler', '-no-stdlib', '-no-reflect',
-               '-classpath', str(stdlib) + ';' + str(annotation), '-d', str(jar), str(source / 'SiteRules.kt'), str(source / 'WidgetTimer.kt'), str(root / 'tests/native/NativeModelsTest.kt')]
+               '-classpath', str(stdlib) + ';' + str(annotation), '-d', str(jar), str(root / 'modules/grove-focus/android/src/test/java/expo/modules/grovefocus/SiteRules.kt'), str(source / 'WidgetTimer.kt'), str(root / 'tests/native/NativeModelsTest.kt')]
     subprocess.run(command, check=True)
     subprocess.run([args.java, '-cp', str(jar) + ';' + str(stdlib), 'expo.modules.grovefocus.NativeModelsTestKt'], check=True)

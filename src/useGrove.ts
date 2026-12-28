@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { platformState } from './platformState';
+import { AppState, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Action, GroveState, Session, Species, Tree, STORAGE_KEY, parseSaved, reduce } from './engine';
 import { startTransaction } from './startTransaction';
 import { guardedCommit } from './guardedCommit';
+
+const restore = (raw: string | null) => platformState(parseSaved(raw), Platform.OS);
 
 export function useGrove() {
   const [state, setState] = useState<GroveState | null>(null);
@@ -38,7 +41,9 @@ export function useGrove() {
   const load = useCallback(async () => {
     setLoadError(false);
     try {
-      const loaded = parseSaved(await AsyncStorage.getItem(STORAGE_KEY));
+      const saved = parseSaved(await AsyncStorage.getItem(STORAGE_KEY));
+      const loaded = platformState(saved, Platform.OS);
+      if (mounted.current && saved !== loaded) setOperationError('This Android version no longer blocks apps or websites. Protection and schedules are off. Existing timers keep their original deadlines.');
       const settled = reduce(loaded, { type: 'tick', now: Date.now() });
       if (!mounted.current) return;
       current.current = settled; setState(settled); setNow(Date.now());
@@ -48,7 +53,7 @@ export function useGrove() {
   const dispatch = useCallback((action: Action) => {
     if (!current.current || startLock.current) return;
     const previous = current.current;
-    const next = reduce(previous, action);
+    const next = platformState(reduce(previous, action), Platform.OS);
     if (next === previous) return;
     current.current = next; setState(next);
     if (next.trees.length > previous.trees.length) setCompletion(next.trees.at(-1)!);
@@ -86,17 +91,17 @@ export function useGrove() {
     if (startLock.current) throw new Error('Wait for the current operation to finish.');
     if (current.current?.active && current.current.active.id !== next.active?.id && !notify) throw new Error('Finish your session before replacing progress.');
     startLock.current = true; setStarting(true);
-    try { const checked = parseSaved(JSON.stringify(next)); await save(checked); current.current = checked; if (mounted.current) { setState(checked); if (notify && checked.trees.length) setCompletion(checked.trees.at(-1)!); } }
+    try { const checked = restore(JSON.stringify(next)); await save(checked); current.current = checked; if (mounted.current) { setState(checked); if (notify && checked.trees.length) setCompletion(checked.trees.at(-1)!); } }
     finally { startLock.current = false; if (mounted.current) setStarting(false); }
   }, [save]);
   const configure = useCallback(async (update: (previous: GroveState) => Promise<GroveState>, rollback: (previous: GroveState) => Promise<void>, commitGuard?: () => void) => {
     if (startLock.current || !current.current || current.current.active) throw new Error('Finish the current operation or focus session first.');
     startLock.current = true; setStarting(true); const previous = current.current;
     try {
-      const next = parseSaved(JSON.stringify(await update(previous)));
+      const next = restore(JSON.stringify(await update(previous)));
       await guardedCommit(previous, next, save, commitGuard, committed => { current.current = committed; if (mounted.current) setState(committed); });
     } catch (cause) {
-      try { await rollback(previous); } catch { throw new Error('Protection settings could not be restored. Check your phone’s Accessibility/Screen Time settings.'); }
+      try { await rollback(previous); } catch { throw new Error('Protection settings could not be restored. Check your phone’s Screen Time settings.'); }
       throw cause;
     } finally { startLock.current = false; if (mounted.current) setStarting(false); }
   }, [save]);

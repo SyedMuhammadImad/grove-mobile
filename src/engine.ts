@@ -1,3 +1,4 @@
+import type { WeeklyGoal } from './weeklyGoal';
 import { CATALOG, SOUNDS, SPECIES, Sound, Species, SoundLayers, validLayers, TAG_COLORS } from './catalog';
 import { LandStyle, validLandStyle } from './landStyles';
 import { eventClaim, eventCoins, eventUnlocked, monthlyEvent } from './events';
@@ -13,7 +14,7 @@ export type Session = { id: string; startedAt: number; endsAt: number; minutes: 
   note?: string; coinMultiplier?: 1 | 3; targetMinutes?: number; blocking?: boolean; mode?: FocusMode; pausedAt?: number; pausedMs?: number; elapsedMs?: number; roomId?: string; roomOffsetMs?: number };
 export type Tree = Session & { outcome: 'grown' | 'withered'; finishedAt: number; editedAt?: number };
 export type GuardWindow = { id: string; name: string; days: number[]; start: number; end: number; enabled: boolean };
-export type GroveState = { landStyle: LandStyle; allowPause: boolean; version: 1; minutes: number; species: Species; tag: Tag; goal: number; alerts: boolean;
+export type GroveState = { weeklyGoal?: WeeklyGoal; landStyle: LandStyle; allowPause: boolean; version: 1; minutes: number; species: Species; tag: Tag; goal: number; alerts: boolean;
   strict: boolean; active: Session | null; trees: Tree[]; mode: FocusMode; tags: string[]; tagColors: Record<string, string>; purchases: Species[];
   claimed: string[]; layers: SoundLayers; sound: Sound; volume: number; breakMinutes: number; longBreakMinutes: number;
   autoFocus: boolean; breakEndsAt: number | null; reminderMinutes: number | null; guardMode: 'blocklist' | 'allowlist'; windows: GuardWindow[]; extendTimer: boolean; nextNote: string; presets: PlantingPreset[] };
@@ -22,6 +23,7 @@ export const initialState = (): GroveState => ({ landStyle: 'meadow', allowPause
   sound: 'off', layers: {}, volume: .35, breakMinutes: 5, longBreakMinutes: 15, autoFocus: false, breakEndsAt: null, reminderMinutes: null,
   guardMode: 'blocklist', windows: [], extendTimer: false, nextNote: '', presets: [] });
 export type Action =
+  | { type: 'weekly-goal'; goal: WeeklyGoal | null }
   | { type: 'choose'; allowPause?: boolean; landStyle?: LandStyle; minutes?: number; species?: Species; tag?: Tag; goal?: number; alerts?: boolean; strict?: boolean;
       mode?: FocusMode; extendTimer?: boolean; sound?: Sound; volume?: number; breakMinutes?: number; longBreakMinutes?: number;
       autoFocus?: boolean; reminderMinutes?: number | null; guardMode?: 'blocklist' | 'allowlist' }
@@ -110,11 +112,25 @@ export function reduce(state: GroveState, action: Action): GroveState {
       if (!state.allowPause || !state.active || state.active.blocking || state.active.roomId || state.active.pausedAt !== undefined || !time(action.now) || action.now < state.active.startedAt || action.now >= state.active.endsAt) return state;
       return { ...state, active: { ...state.active, pausedAt: action.now } };
     case 'resume': return state.active && time(action.now) && state.active.pausedAt !== undefined && action.now >= state.active.pausedAt ? { ...state, active: resume(state.active, action.now) } : state;
+    case 'weekly-goal': {
+      if (state.active) return state;
+      if (!action.goal) {
+        const { weeklyGoal, ...rest } = state;
+        return rest;
+      }
+      const { minutes } = action.goal;
+      const name = action.goal.task.trim();
+      if (!tagValid(name) || !Number.isInteger(minutes) || minutes < 1 || minutes > 7 * 1440) return state;
+      const existing = state.tags.find(t => t.toLowerCase() === name.toLowerCase());
+      if (!existing && state.tags.length >= 20) return state;
+      const task = existing ?? name;
+      return { ...state, tag: task, tags: existing ? state.tags : [...state.tags, task], weeklyGoal: { task, minutes } };
+    }
     case 'tag': { const name = action.name.trim(); return !state.active && tagValid(name) && state.tags.length < 20 && !state.tags.some(t => t.toLowerCase() === name.toLowerCase()) ? { ...state, tags: [...state.tags, name] } : state; }
     case 'edit-tree': { const tree = state.trees.find(t => t.id === action.id); return tree && tagValid(action.tag) && (state.tags.includes(action.tag) || tree.tag === action.tag) && validNote(action.note) && time(action.now) ? { ...state, trees: state.trees.map(t => t === tree ? { ...tree, tag: action.tag, note: action.note, editedAt: Math.max(tree.finishedAt, (tree.editedAt ?? tree.finishedAt) + 1, action.now) } : t) } : state; }
     case 'note': return !state.active && validNote(action.text) ? { ...state, nextNote: action.text } : state;
     case 'tag-color': return !state.active && state.tags.includes(action.tag) && Object.values(TAG_COLORS).includes(action.color as typeof TAG_COLORS.Moss) ? { ...state, tagColors: { ...state.tagColors, [action.tag]: action.color } } : state;
-    case 'tag-remove': { if (state.active || state.tags.length <= 1 || !state.tags.includes(action.name)) return state; const tags = state.tags.filter(t => t !== action.name); return { ...state, tags, tagColors: Object.fromEntries(Object.entries(state.tagColors).filter(([t]) => t !== action.name)), tag: state.tag === action.name ? tags[0] : state.tag, presets: state.presets.filter(p => p.tag !== action.name) }; }
+    case 'tag-remove': { if (state.weeklyGoal?.task === action.name || state.active || state.tags.length <= 1 || !state.tags.includes(action.name)) return state; const tags = state.tags.filter(t => t !== action.name); return { ...state, tags, tagColors: Object.fromEntries(Object.entries(state.tagColors).filter(([t]) => t !== action.name)), tag: state.tag === action.name ? tags[0] : state.tag, presets: state.presets.filter(p => p.tag !== action.name) }; }
     case 'preset-save': { const name = action.name.trim(); return !state.active && state.presets.length < 8 && /^[a-zA-Z0-9-]{1,60}$/.test(action.id) && tagValid(name) && !state.presets.some(p => p.id === action.id || p.name.toLowerCase() === name.toLowerCase()) ? { ...state, presets: [...state.presets, { id: action.id, name, minutes: state.minutes, species: state.species, tag: state.tag, mode: state.mode }] } : state; }
     case 'preset-remove': return !state.active ? { ...state, presets: state.presets.filter(p => p.id !== action.id) } : state;
     case 'preset-use': { const p = state.presets.find(p => p.id === action.id); return p ? reduce(state, { type: 'choose', minutes: p.minutes, species: p.species, tag: p.tag, mode: p.mode }) : state; }
@@ -184,6 +200,14 @@ export function parseSaved(raw: string | null): GroveState {
   delete result.pendingStart;
   if (typeof result.allowPause !== 'boolean' || !validLandStyle(result.landStyle) || !modes.includes(result.mode) || !Array.isArray(result.tags) || result.tags.length > 20 || !result.tags.length || result.tags.some(t => !tagValid(t)) || new Set(result.tags.map(t => t.toLowerCase())).size !== result.tags.length || !result.tags.includes(result.tag) || !Array.isArray(result.purchases) || result.purchases.some(p => !SPECIES.includes(p) || CATALOG[p].cost === 0) || new Set(result.purchases).size !== result.purchases.length || !unlocked(result, result.species) || !Array.isArray(result.claimed) || result.claimed.length > 20_000 || result.claimed.some(id => typeof id !== 'string' || (!seasonalClaim(id) && !eventClaim(id) && !/^(daily25|daily60|weekly180):\d{4}-\d{2}-\d{2}$|^monthly20:\d{4}-\d{2}$/.test(id))) || new Set(result.claimed).size !== result.claimed.length || !SOUNDS.includes(result.sound) || !Number.isFinite(result.volume) || result.volume < 0 || result.volume > 1 || ![1, 3, 5, 10, 15].includes(result.breakMinutes) || ![10, 15, 20, 30].includes(result.longBreakMinutes) || typeof result.autoFocus !== 'boolean' || !['blocklist', 'allowlist'].includes(result.guardMode) || !validWindows(result.windows) || (result.reminderMinutes !== null && (!Number.isInteger(result.reminderMinutes) || result.reminderMinutes < 0 || result.reminderMinutes >= 1440)) || (result.breakEndsAt !== null && !time(result.breakEndsAt))) throw new Error('Saved preferences could not be validated.');
   if (!object(result.tagColors) || Object.entries(result.tagColors).length > 20 || Object.entries(result.tagColors).some(([tag, color]) => !result.tags.includes(tag) || !Object.values(TAG_COLORS).includes(color as typeof TAG_COLORS.Moss)) || !validLayers(result.layers) || typeof result.extendTimer !== 'boolean' || !validNote(result.nextNote) || !Array.isArray(result.presets) || result.presets.length > 8 || new Set(result.presets.map(p => p.id)).size !== result.presets.length || new Set(result.presets.map(p => p.name.toLowerCase())).size !== result.presets.length || result.presets.some(p => !p || typeof p.id !== 'string' || !/^[a-zA-Z0-9-]{1,60}$/.test(p.id) || !tagValid(p.name) || !mins(p.minutes) || !SPECIES.includes(p.species) || !unlocked(result, p.species) || !result.tags.includes(p.tag) || !modes.includes(p.mode))) throw new Error('Saved planting preferences could not be validated.');
+  if (result.weeklyGoal !== undefined) {
+    const plan = result.weeklyGoal;
+    if (!plan || !tagValid(plan.task) || !result.tags.includes(plan.task) ||
+        !Number.isInteger(plan.minutes) || plan.minutes < 1 || plan.minutes > 7 * 1440) {
+      throw new Error('Check your weekly goal and try again.');
+    }
+    result.weeklyGoal = { task: plan.task, minutes: plan.minutes };
+  }
   return result;
 }
 export function exportBackup(s: GroveState): string { return JSON.stringify({ format: 'grove-backup', schema: 1, exportedAt: new Date().toISOString(), state: { ...s, active: null, breakEndsAt: null } }, null, 2); }
@@ -208,5 +232,9 @@ export function importBackup(current: GroveState, raw: string): GroveState {
   const merged = { ...current, trees: [...map.values()].sort((a, b) => a.finishedAt - b.finishedAt), purchases: [...new Set([...current.purchases, ...incoming.purchases])], claimed: [...new Set([...current.claimed, ...incoming.claimed])] };
   const earned = merged.trees.reduce((n, t) => n + earnedCoins(t), 0) + merged.claimed.reduce((n, id) => n + rewardFor(id), 0);
   if (merged.purchases.reduce((n, p) => n + CATALOG[p].cost, 0) > earned) throw new Error('Merged purchases exceed earned coins. Export each forest before resolving this conflict.');
+  if (!current.weeklyGoal && incoming.weeklyGoal) {
+    const restored = reduce(merged,{type:'weekly-goal',goal:incoming.weeklyGoal});
+    return parseSaved(JSON.stringify(restored));
+  }
   return parseSaved(JSON.stringify(merged));
 }

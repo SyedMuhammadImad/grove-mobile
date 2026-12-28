@@ -42,7 +42,7 @@ test('native local calendar window rejects wrong range and a prior-day reply at 
 
 test('local seven-day boundaries allow DST calendar days', () => {
   const code = `import {usageInsights} from './src/usageInsights.ts'; const now=new Date(2026,2,8,12).getTime(); const start=new Date(2026,2,2).getTime(); console.log(Boolean(usageInsights({authorized:true,start,end:now,apps:[]},7,now)));`;
-  const result = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', code], { encoding: 'utf8', env: { ...process.env, TZ: 'America/New_York' } });
+  const result = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', code], { encoding: 'utf8', env: { ...process.env, TZ: 'America/New_York', FORCE_COLOR: '0' } });
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stdout.trim(), 'true');
 });

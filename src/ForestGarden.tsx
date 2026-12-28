@@ -28,10 +28,10 @@ export function ForestGarden({ trees, title, landStyle = 'meadow', onSelect }: {
       <Path d="m24 188 196 120 196-119v18L220 327 24 206Z" fill={land.edge}/>
       <Path d={land.detail} fill={land.accent}/>
       {visible.map((tree, i) => { const row = Math.floor(i / 4), col = i % 4, x = 177 + (col - row) * 45, y = 50 + (col + row) * 26; return <G key={tree.id} onPress={() => onSelect?.(tree)} transform={`translate(${x}, ${y})`}><Ellipse cx={37} cy={70} rx={25} ry={10} fill={land.shadow}/><TreeArt species={tree.species} withered={tree.outcome === 'withered'} size={76}/></G>; })}
-      {!visible.length && <SvgText x={220} y={200} textAnchor="middle" fill={land.ink}>Your first tree will grow here.</SvgText>}
+      {!visible.length && <SvgText x={220} y={200} textAnchor="middle" fill={land.ink}>No trees match this filter.</SvgText>}
       <SvgText x={22} y={347} fontSize={12} fill={land.ink}>{`Grown trees: ${visible.filter(t => t.outcome === 'grown').length} · garden ${safePage + 1} of ${pages}`}</SvgText>
     </Svg>
-    <View style={u.between}><Button secondary disabled={safePage <= 0} onPress={() => setPage(safePage - 1)}>Previous garden</Button><Button secondary disabled={safePage >= pages - 1} onPress={() => setPage(safePage + 1)}>Next garden</Button></View>
+    {pages > 1 && <View style={u.between}><Button secondary disabled={safePage <= 0} onPress={() => setPage(safePage - 1)}>Previous garden</Button><Button secondary disabled={safePage >= pages - 1} onPress={() => setPage(safePage + 1)}>Next garden</Button></View>}
     <Button secondary disabled={busy} onPress={share}>{busy ? 'Preparing image…' : 'Share this garden image'}</Button>
     {!!error && <Text accessibilityRole="alert" style={u.error}>{error}</Text>}
   </View>;

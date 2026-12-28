@@ -73,7 +73,7 @@ test('unusual intention names do not collide with slot keys', () => {
 
 test('nonexistent spring-forward local hour rolls to the next valid week', () => {
   const code = `import {trainFocusPredictor} from './src/focusPredictor.ts'; const start=new Date(2026,2,1,2); const now=new Date(2026,2,7,12).getTime(); const rows=Array.from({length:6},(_,i)=>({id:String(i),startedAt:start.getTime()-i*7*86400000,finishedAt:start.getTime()-i*7*86400000+1500000,endsAt:start.getTime()-i*7*86400000+1500000,minutes:25,species:'oak',tag:'Study',outcome:'grown'})); const choice=trainFocusPredictor(rows,now).recommendation; console.log(choice?.nextAt,choice?.hour);`;
-  const result = spawnSync(process.execPath,['--import','tsx','--input-type=module','-e',code],{encoding:'utf8',env:{...process.env,TZ:'America/New_York'}});
+  const result = spawnSync(process.execPath,['--import','tsx','--input-type=module','-e',code],{encoding:'utf8',env:{...process.env,TZ:'America/New_York',FORCE_COLOR:'0'}});
   assert.equal(result.status,0,result.stderr);
   const [at,hour] = result.stdout.trim().split(' ').map(Number);
   assert.equal(hour,2);

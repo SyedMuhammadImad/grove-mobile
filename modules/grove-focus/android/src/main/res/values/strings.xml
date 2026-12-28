@@ -1,4 +1,0 @@
-<resources>
-  <string name="grove_website_description">Optional website protection for Chrome. With your separate permission, Grove reads Chrome’s visible address bar to match the domains you choose during protected focus or Time Guard. Grove does not read page text, save browsing history, or send addresses to a server. Other browsers and hidden address bars are unsupported. You can disable this service here at any time.</string>
-  <string name="grove_accessibility_description">With your permission, Grove uses the name of the app on screen to cover only the distracting apps you select during a focus session. Grove does not read screen content or send app usage to a server. You can turn this service off here at any time.</string>
-</resources>

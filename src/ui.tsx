@@ -17,10 +17,10 @@ export function Heading({ title, note }: { title: string; note?: string }) { ret
 export const u = StyleSheet.create({
   card: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: C.line, borderRadius: 22, padding: 20, marginBottom: 15, gap: 12 },
   title: { fontSize: 31, fontWeight: '600', color: C.ink, letterSpacing: -.8, marginBottom: 8 },
-  h2: { color: C.ink, fontSize: 19, fontWeight: '600' }, body: { color: C.muted, fontSize: 13, lineHeight: 21 },
+  h2: { color: C.ink, fontSize: 19, fontWeight: '600' }, body: { color: C.muted, fontSize: 14, lineHeight: 21 },
   small: { color: C.ink, fontSize: 12, lineHeight: 18 }, muted: { color: C.muted, fontSize: 11, lineHeight: 18 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' }, between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-  button: { minHeight: 48, borderRadius: 13, backgroundColor: C.ink, padding: 14, alignItems: 'center', justifyContent: 'center' }, secondary: { backgroundColor: '#F4F6ED', borderWidth: 1, borderColor: '#C3CEB6' }, buttonText: { color: C.cream, fontSize: 13, fontWeight: '600', textAlign: 'center' },
+  button: { minHeight: 48, borderRadius: 13, backgroundColor: C.ink, padding: 14, alignItems: 'center', justifyContent: 'center' }, secondary: { backgroundColor: '#F4F6ED', borderWidth: 1, borderColor: '#C3CEB6' }, buttonText: { color: C.cream, fontSize: 15, fontWeight: '600', textAlign: 'center' },
   chip: { minHeight: 43, borderColor: C.line, borderWidth: 1, borderRadius: 12, paddingHorizontal: 13, justifyContent: 'center', backgroundColor: '#F8F9F3' },
   input: { borderWidth: 1, borderColor: '#CED6C4', borderRadius: 12, padding: 13, minHeight: 46, color: C.ink, backgroundColor: '#FFFFFF', fontSize: 14 },
   metric: { color: C.ink, fontSize: 30, fontVariant: ['tabular-nums'] }, divider: { height: 1, backgroundColor: C.line, marginVertical: 5 },
