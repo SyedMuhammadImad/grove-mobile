@@ -2,6 +2,7 @@ import { requireOptionalNativeModule } from 'expo';
 import { Platform } from 'react-native';
 export type BlockingStatus = { authorized: boolean; selectedCount: number; activeSessionId: string | null; storedSessionId?: string | null; endsAt: number | null; protectionReady?: boolean; supportsSchedules?: boolean; supportsAllowlist?: boolean; scheduledActive?: boolean; appAuthorized?: boolean; appSelectionCount?: number; websiteAuthorized?: boolean; websiteCount?: number; websiteSupported?: boolean };
 interface NativeBlocking {
+  quietTimer?(action: string, session: string, end: number): Promise<import('./quietPlan').QuietState>;
   getStatus(): Promise<BlockingStatus>;
   updateWidget(raw: string): Promise<void>;
   authorizeUsage(): Promise<void>;

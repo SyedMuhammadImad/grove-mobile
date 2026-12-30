@@ -2,7 +2,7 @@
   "expo": {
     "name": "Grove",
     "slug": "grove-focus",
-    "version": "0.9.4",
+    "version": "0.9.5",
     "plugins": [
       "expo-notifications",
       "./plugins/withGroveFocus",
@@ -30,7 +30,7 @@
     },
     "android": {
       "package": "app.grovefocus.personal",
-      "versionCode": 20,
+      "versionCode": 21,
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",

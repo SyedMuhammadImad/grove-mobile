@@ -25,12 +25,16 @@ test('Android restores an old strict timer once without changing its deadline or
   assert.equal(reduce(ended, { type: 'tick', now: old.active!.endsAt + 1 }).trees.length, 1);
 });
 
-test('Android native production sources retain only the widget and optional usage bridge', () => {
+test('Android native production sources use a dedicated quiet rule without reading notifications', () => {
   const root = 'modules/grove-focus/android/src/main';
   const files = readdirSync(root, { recursive: true, encoding: 'utf8' });
   const source = files.filter(p => /\.(kt|xml|java)$/.test(p)).map(p => readFileSync(join(root, p), 'utf8')).join('\n');
   assert.doesNotMatch(source, /AccessibilityService|ACTION_ACCESSIBILITY_SETTINGS|BIND_ACCESSIBILITY_SERVICE|GroveWebsiteService|<queries>/i);
   assert.match(source, /android.permission.PACKAGE_USAGE_STATS/);
+  assert.doesNotMatch(source, /BIND_NOTIFICATION_LISTENER_SERVICE|setInterruptionFilter|setNotificationPolicy|QUERY_ALL_PACKAGES/);
+  assert.match(source, /android.permission.ACCESS_NOTIFICATION_POLICY/);
+  assert.match(source, /android.permission.SCHEDULE_EXACT_ALARM/);
+  assert.match(source, /setAutomaticZenRuleState/);
   assert.match(source, /android.appwidget.action.APPWIDGET_UPDATE/);
-  assert.deepEqual([...source.matchAll(/AsyncFunction\("([^"]+)"/g)].map(m => m[1]).sort(), ['authorizeUsage', 'getUsageReport', 'updateWidget']);
+  assert.deepEqual([...source.matchAll(/AsyncFunction\("([^"]+)"/g)].map(m => m[1]).sort(), ['authorizeUsage', 'getUsageReport', 'quietTimer', 'updateWidget']);
 });

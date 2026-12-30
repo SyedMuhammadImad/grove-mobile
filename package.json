@@ -2,7 +2,7 @@
   "name": "grove-focus",
   "description": "An offline focus timer. Grow a little more, every day.",
   "private": true,
-  "version": "0.9.4",
+  "version": "0.9.5",
   "main": "index.ts",
   "dependencies": {
     "@expo/cli": "file:vendor/expo-cli-57.0.32-grove.1.tgz",

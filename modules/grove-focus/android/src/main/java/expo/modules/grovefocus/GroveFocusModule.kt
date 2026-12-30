@@ -10,6 +10,10 @@ class GroveFocusModule : Module() {
   private fun context(): Context = appContext.reactContext ?: throw IllegalStateException("Grove is not ready")
   override fun definition() = ModuleDefinition {
     Name("GroveFocus")
+    AsyncFunction("quietTimer") { action: String, session: String, end: Double ->
+      if (android.os.Build.VERSION.SDK_INT < 29) mapOf("supported" to false)
+      else synchronized(QuietTimer.lock) { QuietTimer(context()).run(action, session, end.toLong()) }
+    }
     AsyncFunction("updateWidget") { raw: String -> GroveWidget.update(context(), raw) }
     AsyncFunction("authorizeUsage") {
       val c = context()

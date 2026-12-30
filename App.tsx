@@ -12,6 +12,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { CATALOG } from './src/catalog';
 import { deadline, extending, overtimeSeconds, clock, dayKey, earnedCoins, elapsed, FocusMode, getStats, remaining } from './src/engine';
 import { COLORS as C, Icon, Meadow, TreeArt } from './src/art';
+import { QuietSettings, useQuietTimer } from './src/QuietMode';
 import { useGrove } from './src/useGrove';
 import { useFocusServices } from './src/useFocusServices';
 import { useSoundscape } from './src/sounds';
@@ -31,10 +32,11 @@ export default function App() { return <LanguageProvider><SafeAreaProvider><Brow
 function GroveApp() {
   const { tr } = useLanguage();
   const compact = useWindowDimensions().height < 630;
-  const [panel, setPanel] = useState<'Weekly goal' | 'More options' | 'Timer type' | 'Choose a tree' | 'Task and notes' | 'Saved timers' | null>(null);
+  const [panel, setPanel] = useState<'Quiet mode' | 'Weekly goal' | 'More options' | 'Timer type' | 'Choose a tree' | 'Task and notes' | 'Saved timers' | null>(null);
   const closePanel = () => setPanel(null);
   const tabs: Record<Tab,string> = { Focus: 'Focus', Forest: 'Forest', Insights: 'Progress', Together: 'Together' };
   const g = useGrove(), state = g.state, services = useFocusServices(state);
+  const quiet = useQuietTimer(state, g.now);
   const routineModel = useFocusRoutines();
   const audio = useSoundscape(state?.sound ?? 'off', state?.volume ?? .35, !!state?.active && state.active.pausedAt === undefined, state?.layers, state?.active ? deadline(state.active) : null);
   const community = useCommunity(g, services);
@@ -105,6 +107,9 @@ function GroveApp() {
             {(state.allowPause || active.pausedAt !== undefined) && !active.blocking && !active.roomId && <Button secondary onPress={() => g.dispatch({ type: active.pausedAt === undefined ? 'pause' : 'resume', now: Date.now() })}>{active.pausedAt === undefined ? 'Pause' : 'Resume'}</Button>}
             <Button secondary testID="give-up" disabled={g.starting} onPress={() => setGivingUp(true)}>{stopwatch || overtime ? 'Discard' : 'Stop'}</Button></>}</View>
         </LinearGradient>}
+        {quiet.visible && <Pressable accessibilityRole="button" style={s.optionRow} onPress={() => setPanel('Quiet mode')}>
+          <Text style={s.optionName}>Quiet mode</Text><Text style={s.optionValue}>{quiet.label}</Text><Text style={s.arrow}>›</Text>
+        </Pressable>}
         {!active && !hasBreak && <View style={s.optionList}>
           <Pressable accessibilityRole="button" style={s.optionRow} onPress={() => setPanel('Timer type')}>
             <Text style={s.optionName}>Change timer</Text><Text style={s.optionValue}>{modeName}</Text><Text style={s.arrow}>›</Text>
@@ -122,10 +127,11 @@ function GroveApp() {
     </ScrollView>
     <SafeAreaView edges={['bottom']} style={s.navBackground}><View style={s.nav}>{((community.configured ? ['Focus', 'Forest', 'Insights', 'Together'] : ['Focus','Forest','Insights']) as Tab[]).map((name, i) => <Pressable key={name} accessibilityRole="tab" accessibilityState={{ selected: tab === name }} accessibilityLabel={tr(tabs[name])} onPress={() => { if(name==='Forest') setForestEntry('forest'); setTab(name); }} style={s.navItem}><View style={[s.navIcon, tab === name && s.navActive]}><Icon name={(['leaf', 'forest', 'chart', 'sun'] as const)[i]} size={21} color={tab === name ? C.ink : '#627264'}/></View><Text style={[s.navLabel, tab === name && {color:C.ink,fontWeight:'700'}]}>{tabs[name]}</Text></Pressable>)}</View></SafeAreaView>
   </View>
-  <Modal visible={!!panel && !active} transparent animationType="slide" onRequestClose={closePanel}>
+  <Modal visible={!!panel && (!active || panel === 'Quiet mode')} transparent animationType="slide" onRequestClose={closePanel}>
     <View style={s.overlay}><View style={s.sheet} accessibilityViewIsModal>
       <View style={s.sheetHeader}><Text style={s.sheetTitle}>{panel}</Text><Button secondary onPress={closePanel}>{panel === 'Weekly goal' ? 'Cancel' : 'Done'}</Button></View>
       <ScrollView automaticallyAdjustKeyboardInsets key={panel ?? 'closed'} keyboardShouldPersistTaps="handled" style={{flexShrink:1}}>
+        {panel === 'Quiet mode' && <QuietSettings quiet={quiet}/>}
         {panel === 'Weekly goal' && <GoalEditor state={state} now={g.now} dispatch={g.dispatch} close={closePanel}/>}
         {panel === 'More options' && <>{!active && !hasBreak && <View style={s.optionList}>
           {(['Task and notes','Choose a tree','Saved timers'] as const).map(label =>

@@ -1,6 +1,6 @@
 # Grove
 
-[Use Grove in your browser](https://syedmuhammadimad.github.io/grove-mobile/) · [Android 0.9.4 download and release notes](https://github.com/SyedMuhammadImad/grove-mobile/releases/tag/v0.9.4-preview)
+[Use Grove in your browser](https://syedmuhammadimad.github.io/grove-mobile/) · [Download Grove 0.9.5 for Android (APK)](https://github.com/SyedMuhammadImad/grove-mobile/releases/download/v0.9.5-preview/Grove-0.9.5-android.apk) · [Release notes](https://github.com/SyedMuhammadImad/grove-mobile/releases/tag/v0.9.5-preview)
 
 Grove is a focus timer. Finish a session to grow a tree. Your progress stays on your device by default.
 
@@ -13,7 +13,9 @@ Grove is a focus timer. Finish a session to grow a tree. Your progress stays on 
 
 ## Android preview
 
-Download the APK under Assets. Keep Play Protect enabled. Version 0.9.4 uses the same release certificate as 0.9.3. The 0.9.1 preview used a different certificate, so export and verify your progress before migrating from it. The Android preview has no app or website blocking. Screen-time reporting is optional. The web and Android apps have separate local storage.
+[Quiet mode](QUIET-MODE.md) lets you silence app alerts during focus timers on Android 10 and later. Open **Focus → Quiet mode** for setup. Choose exceptions in Android settings. Alerts vary by device and physical phone verification is pending.
+
+Use the download link above. Keep Play Protect enabled. Version 0.9.5 uses the same release certificate as 0.9.4 and 0.9.3. The 0.9.1 preview used a different certificate, so export and verify your progress before migrating from it. The Android preview has no app or website blocking. Screen-time reporting is optional. The web and Android apps have separate local storage.
 
 ## How recommendations work
 

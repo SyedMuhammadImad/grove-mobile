@@ -2,7 +2,26 @@ export const LANGUAGES = [{id:'en',name:'English'},{id:'es',name:'Español'},{id
 export type Language = typeof LANGUAGES[number]['id'];
 export const validLanguage=(v:unknown):v is Language=>v==='en'||v==='es'||v==='ur';
 // Hand-authored interface translations. User records, emails and technical errors are never rewritten.
-const rows = `Focus|Concentración|توجہ
+const rows = `No Apps list? Open the app’s notification settings and look for Override Do Not Disturb.|¿No ves Apps? Abre las notificaciones de la app y busca Omitir No molestar.|ایپس کی فہرست نہیں ہے؟ ایپ کی اطلاعات کی ترتیبات میں ڈسٹرب نہ کریں سے استثنا تلاش کریں۔
+Quiet mode|Modo silencioso|خاموش موڈ
+On|Activado|آن
+Off|Desactivado|بند
+Check settings|Revisa los ajustes|ترتیبات دیکھیں
+Scheduled|Programado|وقت مقرر ہے
+Allowed apps|Apps permitidas|اجازت والی ایپس
+Choose allowed apps|Elegir apps permitidas|اجازت والی ایپس چنیں
+Allow Do Not Disturb|Permitir No molestar|ڈسٹرب نہ کریں کی اجازت دیں
+Allow timer alarms|Permitir alarmas del temporizador|ٹائمر کے الارم کی اجازت دیں
+Turn on quiet mode|Activar modo silencioso|خاموش موڈ چلائیں
+Turn off quiet mode|Desactivar modo silencioso|خاموش موڈ بند کریں
+Silence app alerts during focus with Do Not Disturb. You can still open apps. Grove never reads your messages.|No molestar silencia los avisos mientras te concentras. Puedes abrir las apps. Grove nunca lee tus mensajes.|توجہ کے دوران ایپس کی اطلاعات خاموش رکھیں۔ آپ ایپس کھول سکتے ہیں۔ گروو آپ کے پیغامات نہیں پڑھتی۔
+Quiet mode stays on during pauses and ends when you stop or reach your goal. Alarms, media, starred contacts, repeat calls and urgent alerts may still come through.|El silencio continúa en las pausas y termina al parar o alcanzar tu meta. Pueden sonar alarmas, multimedia, contactos favoritos, llamadas repetidas y alertas urgentes.|وقفے میں خاموشی برقرار رہتی ہے اور ٹائمر روکنے یا ہدف پورا ہونے پر ختم ہوتی ہے۔ الارم، میڈیا، پسندیدہ رابطے، بار بار آنے والی کالیں اور ہنگامی اطلاعات سنائی دے سکتی ہیں۔
+Check Do Not Disturb in Android settings. Turn off Grove focus there if needed.|Revisa No molestar en Android. Si hace falta, desactiva Grove focus allí.|اینڈرائیڈ کی ترتیبات میں ڈسٹرب نہ کریں دیکھیں۔ ضرورت ہو تو وہاں Grove focus بند کریں۔
+Allow alarms so Grove can end quiet mode when your screen is locked.|Permite las alarmas para que Grove finalice el silencio con la pantalla bloqueada.|الارم کی اجازت دیں تاکہ اسکرین لاک ہونے پر بھی گروو خاموش موڈ ختم کر سکے۔
+Turn on Grove focus in Android settings to use this rule.|Activa Grove focus en Android para usar esta regla.|اس کے لیے اینڈرائیڈ کی ترتیبات میں Grove focus چلائیں۔
+In Do Not Disturb, look for Apps. Add apps to hear their alerts. Remove them to silence them again. Options vary by phone.|Busca Apps en No molestar. Añade apps para oír sus avisos. Quítalas para silenciarlas. Las opciones varían según el teléfono.|ڈسٹرب نہ کریں میں ایپس تلاش کریں۔ جن ایپس کی اطلاعات سننا چاہتے ہیں انہیں شامل کریں۔ دوبارہ خاموش کرنے کے لیے فہرست سے ہٹائیں۔ ہر فون میں طریقہ الگ ہو سکتا ہے۔
+These choices may also apply outside Grove when Do Not Disturb is on.|Estas opciones pueden aplicarse también fuera de Grove al activar No molestar.|ڈسٹرب نہ کریں چلنے پر یہ انتخاب گروو سے باہر بھی لاگو ہو سکتا ہے۔
+Focus|Concentración|توجہ
 Forest|Bosque|جنگل
 Insights|Estadísticas|اعداد و شمار
 Together|En compañía|ساتھ
